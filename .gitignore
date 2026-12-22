@@ -22,3 +22,5 @@ __pycache__/
 
 # Claude Code
 .claude/
+# registro de la ultima ejecucion (junto al ejecutable)
+log.txt

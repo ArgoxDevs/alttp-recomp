@@ -9,6 +9,11 @@ English first, then Spanish. Versions are published on the [releases page](https
 ### Unreleased
 - (nothing yet)
 
+### 0.18 (2026-12-22)
+- Windows: the game builds again with the bundled TinyCC on PCs without another compiler (`unknown constraint 't'`, issue #2; engine).
+- Linux: launcher errors are written to `log.txt` in `~/.local/share/alttp-recomp` and the error screen stays until a key is pressed (engine). Not tested on Linux yet.
+- Windows: each run writes a `log.txt` next to the program (version, compiler, full build error, the game's error output) and the error window shows its path (engine).
+
 ### 0.17 (2026-11-27)
 - Packaging: the Windows package is built by a CI workflow (`windows-package.yml`) from the committed engine, and the Linux workflow pins the engine to the commit in `ENGINE_VERSION`.
 - Supply chain: the Windows and Linux packages built by CI carry a signed build-provenance attestation (`gh attestation verify <file> -R ArgoxDevs/alttp-recomp`); see the FAQ. The 0.14 and 0.15 release notes are now bilingual.
@@ -65,6 +70,11 @@ English first, then Spanish. Versions are published on the [releases page](https
 
 ### Sin publicar
 - (nada todavía)
+
+### 0.18 (2026-12-22)
+- Windows: el juego vuelve a construirse con el TinyCC del paquete en equipos sin otro compilador (`unknown constraint 't'`, issue #2; motor).
+- Linux: los errores del lanzador se guardan en `log.txt`, en `~/.local/share/alttp-recomp`, y el aviso se queda hasta pulsar una tecla (motor). Aún sin probar en Linux.
+- Windows: cada ejecución escribe un `log.txt` junto al programa (versión, compilador, error completo de la construcción, salida de errores del juego) y la ventana de error muestra su ruta (motor).
 
 ### 0.17 (2026-11-27)
 - Empaquetado: el paquete de Windows sale de un workflow de CI (`windows-package.yml`) con el motor commiteado, y el de Linux fija el motor al commit de `ENGINE_VERSION`.

@@ -357,3 +357,10 @@ Hecho: los 28 nombres de objeto que son texto (`item.*` en `lang/es_menu.txt`, `
 - Causa: en el dispositivo libtcc compila con `-nostdinc` y solo las cabeceras de `snes-recomp/spikes/tcc_include` (más `snes_rt.h`), y los símbolos de la libc se enlazan uno a uno (`libc_names` en `android/app/src/main/cpp/launcher.c`). Todo lo nuevo que use el C del juego de la libc hay que declararlo ahí.
 - Arreglo: `time.h` (solo `time()`), `fputc` y `strcspn`, y `time` en `libc_names`. Trampa: `check.ps1` y CI compilan con la libc completa, así que no lo ven; solo se descubre ejecutando en Android.
 - Además, `play_gl.h` tenía `gl_layer` duplicada en la rama no Windows, lo que rompía Android y Linux.
+
+## 9. TinyCC en Windows y las funciones `float` de `math.h` (2026-12-22, issue #2)
+
+- **Qué pasó:** con la 0.17, en un Windows sin Visual Studio la construcción fallaba en `toolchain/tcc/include/math.h:217` con `unknown constraint 't'`.
+- **Causa:** `runtime/play_touch.h` (motor) usaba `fabsf`, que en ese `math.h` es una función inline con ensamblador x87 que TinyCC no compila, y `sqrtf`, que queda como símbolo sin definir (solo se ve al corregir la primera).
+- **Comprobado:** `codegen --all` y compilación con `toolchain\tcc\tcc.exe`; con los dos cambios compila y corre 1200 fotogramas con `--no-window`.
+- **Trampa:** con Visual Studio instalado no se usa TinyCC, y el fallo no se ve. CI empaqueta sin ROM y tampoco compila el juego. En el runtime, evita las variantes `f` de `math.h`.

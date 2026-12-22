@@ -56,6 +56,22 @@ Cualquier PC reciente lo mueve con holgura. Medido: un i5-13420H mantiene 60 fps
 
 La primera vez el lanzador genera y compila el juego desde tu ROM (unos 3 minutos con gcc, menos con el TinyCC del paquete en un PC rápido). Se guarda en caché por el CRC32 de la ROM; los siguientes arranques son instantáneos. `alttp-recomp.exe clean roms\alttp_usa.sfc` borra la caché si un cambio no se nota.
 
+## El juego no se construye, se cierra o muestra un error
+
+A partir de la 0.18, cada ejecución escribe un `log.txt` con la versión, el compilador usado, el error completo y la salida de errores del juego:
+
+- **Windows:** junto a `alttp-recomp.exe` (en `%APPDATA%\snes-port` si ahí no se puede escribir). La ventana de error muestra la ruta.
+- **Linux:** `~/.local/share/alttp-recomp/log.txt` (bajo `$XDG_DATA_HOME` si lo tienes definido). Ahí solo se escriben los errores.
+- **Android:** todavía no hay fichero de registro.
+
+El fichero se sustituye en la siguiente ejecución: cópialo justo después del fallo y adjúntalo al informar. Tu carpeta personal aparece como `~`; léelo antes de publicarlo.
+
+Después prueba:
+
+1. `alttp-recomp.exe clean roms\tu_rom.sfc` (Windows) borra lo construido de esa ROM para que se haga de nuevo.
+2. Extrae el paquete entero en una carpeta nueva donde puedas escribir, no dentro del `.zip` ni en `Archivos de programa`.
+3. En Windows, si el registro nombra `tcc` y la construcción falla, al instalar las Build Tools de Visual Studio («Desarrollo para el escritorio con C++») el juego usa ese compilador.
+
 ## El juego se paró con `UNSUPPORTED …`
 
 Es un fallo. La 0.13 y anteriores se paran al entrar en las salas `0x01B`, `0x043` y `0x097` (una función del juego no se traducía); el arreglo está en la 0.15. Si lo ves en una versión más nueva, [abre un issue](https://github.com/ArgoxDevs/alttp-recomp/issues/new/choose) con la versión, el mensaje exacto y dónde estabas. Nunca adjuntes la ROM, partidas ni capturas con gráficos del juego.

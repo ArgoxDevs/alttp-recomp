@@ -56,6 +56,22 @@ Any recent PC runs it comfortably. Measured: an i5-13420H keeps 60 fps with the 
 
 The first time, the launcher generates and compiles the game from your ROM (about 3 minutes with gcc, less with the bundled TinyCC on a fast PC). It is cached by the ROM's CRC32; the next starts are instant. `alttp-recomp.exe clean roms\alttp_usa.sfc` clears the cache if a change does not show.
 
+## The game does not build, closes or shows an error
+
+From 0.18 on, each run writes a `log.txt` with the version, the compiler used, the full error and the game's error output:
+
+- **Windows:** next to `alttp-recomp.exe` (in `%APPDATA%\snes-port` if that folder cannot be written). The error window shows the path.
+- **Linux:** `~/.local/share/alttp-recomp/log.txt` (under `$XDG_DATA_HOME` if you set it). Only errors are written there.
+- **Android:** there is no log file yet.
+
+The file is replaced on the next run, so copy it right after the failure and attach it to your report. Your home folder appears as `~`; give it a quick read before posting.
+
+Then try:
+
+1. `alttp-recomp.exe clean roms\your_rom.sfc` (Windows) deletes the build of that ROM so that it is made again.
+2. Extract the whole package into a new folder you can write to, not inside the `.zip` or `Program Files`.
+3. On Windows, if the log names `tcc` and the build fails, installing Visual Studio Build Tools ("Desktop development with C++") makes the game use that compiler instead.
+
 ## The game stopped with `UNSUPPORTED …`
 
 That is a bug. Version 0.13 and earlier stop when you enter the rooms `0x01B`, `0x043` and `0x097` (a Link to the Past function was not translated); the fix is in 0.15. If you see it on a newer version, please [open an issue](https://github.com/ArgoxDevs/alttp-recomp/issues/new/choose) with the version, the exact message and where you were. Never attach the ROM, saves or screenshots with game graphics.
